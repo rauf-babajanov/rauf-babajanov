@@ -1,170 +1,91 @@
-# Hey, I'm Rauf 👋
+# Hi, I'm Rauf
 
-I've been pulling hardware apart and experimenting with software since I was a kid, and that curiosity never really went away.
+I've worked for eight years in a large multinational under strict compliance rules, and for almost two years I ran my own small IT business next to it. For my clients in Germany and Poland I set up and ran their whole IT: the move to Microsoft 365, Windows laptops and PCs, Intune and Entra ID, security keys, printers, Wi-Fi and the office network.
 
-Over time, it turned into hands-on IT support work for a small business in Germany, primarily on-site with remote support when appropriate. I prepared and imaged computers, set up the local network, configured routers and printers, managed Microsoft Office, YubiKeys, and other security tools, and built the remote-access setup that allowed me to resolve issues without always being physically present.
+Now I'm looking for my next role in endpoint, Microsoft 365 and identity administration, in a bigger environment where I can go deeper.
 
-I also spent several years working inside a large multinational as a subject-matter expert and content moderator. It was a multilingual, high-volume environment with strict requirements around data security and compliance—the kind of workplace where structure and process aren't decoration; they're how the work gets done.
+I build the engineering mindset first and the tools second. Tools change every few years. How a device finds its domain, how a user gets exactly the access they need, and how a laptop is kept secure and up to date do not.
 
-Working across different teams taught me the organizational side of technology: why clear ownership and documentation matter, what compliance requires in daily operations, and how much reliable work depends on trust, consistency, and accurate records.
+I use AI every day as a tool, not as the decision maker. It searches, explains and drafts. The architecture, the security guardrails and the final call stay with the engineer. The post-mortem below shows a real example of why.
 
-Now I'm bringing those experiences together into one focused direction:
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-raufbabajanov-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/raufbabajanov/)
 
-> **Windows infrastructure and endpoint engineering**
+## Experience
 
-Right now, that means building a Windows Server and Active Directory environment from scratch on my own hardware — on-premises first, deliberately, because that's the layer everything else depends on.
+TELUS Digital (CCC Essen Digital GmbH), Essen · Content Moderator, with time as subject-matter expert · 2018 to 2026
+- Eight years in a large multinational, in a multilingual, high-volume team that worked under strict data security and compliance rules.
+- As a subject-matter expert I took the difficult and escalated cases, helped colleagues apply the policies the same way, and reported where a policy was unclear.
+- This is where I learned why process, clear ownership and good records matter. A decision that is not documented cannot be checked or defended later.
 
-My current certification goal is **MD-102: Endpoint Administrator Associate**, with Microsoft Entra ID and Intune as the stage after that.
+Own IT services business (UG), January 2025 to September 2026 · IT administration for small companies as a contractor, part-time next to my main job
+- I ran the business side myself: what the client needs, what is in and out of scope, the price, the contract and the invoice.
+- Small clients do not need a full-time IT person. They need someone who sets things up properly once, so it keeps working and stays cheap to run.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-raufbabajanov-0A66C2?style=flat\&logo=linkedin\&logoColor=white)](https://www.linkedin.com/in/raufbabajanov/)
+Client: Uniflucht · Office of about 10 people (hybrid work), Germany
+- Moved the office to Microsoft 365: bought and assigned licences, set up Office and Outlook on the Microsoft 365 subscription, with no own mail servers to run.
+- Prepared and imaged the computers, and enrolled Windows devices in Intune and Entra ID.
+- Rolled out a password manager (Bitwarden) with YubiKey security keys.
+- Set up the office network: router with a MAC address allowlist, a separate guest Wi-Fi, and the wireless office printer.
+- On-site support, plus a remote-access setup so most problems could be fixed without travelling.
 
----
+Client: Yelofun Travel Agency · Small travel company, Poland, fully remote
+- Supported Microsoft 365 and the company laptops, fully remote.
+- Kept devices updated and secure: access problems, Windows updates, basic Microsoft Defender settings.
+- Managed the company password manager, and a YubiKey for a travel laptop.
 
-## 🔧 What I'm building
+## Why I build a lab when I've done this at work
 
-### Now — [`admin-lab`](https://github.com/rauf-babajanov/admin-lab)
+Two reasons. Work systems belong to the customer, so I can't show them. And small companies use only a part of what Intune and Entra ID can do. The lab keeps my skills current with how Microsoft works today, and every stage leaves public proof.
 
-A hands-on Windows infrastructure lab, built from scratch rather than copied from a tutorial.
+## What I'm building
 
-The project follows a deliberate sequence:
+[`admin-lab`](https://github.com/rauf-babajanov/admin-lab): one small company, `corp.atlas.test`, built on a single laptop, from the ground up to the cloud.
 
-1. Hyper-V host and isolated lab network
-2. Windows Server 2025 deployment and rollback drill
-3. Active Directory and AD-integrated DNS
-4. OU design, security groups, and identity structure
-5. Scripted user provisioning from CSV
-6. Windows 11 client deployment and domain join
-7. Group Policy design, testing, and failure diagnosis
-8. Group-based file permissions
-9. Controlled break-and-fix drills
-10. PowerShell inspection tooling
+1. Done (stages 1 to 8): domain controller with Active Directory and DNS, OU design and security groups, 25 users created by an idempotent PowerShell script from CSV, a Windows 11 client joined to the domain, and Group Policy proven from both sides: the user it must hit and the user it must not hit.
+2. Now: rebuild the whole domain from one script, finish file permissions and break-and-fix drills.
+3. Next: the cloud on top. Entra ID with Cloud Sync, hybrid-joined and cloud-only Windows 11 devices, Intune enrolment, Autopilot, compliance and Conditional Access, app deployment, Windows update rings and endpoint security.
 
-On-premises first, on purpose. Cloud management sits on top of AD, DNS, and identity — learning the top without the bottom means clicking through a portal and troubleshooting nothing.
+Every stage has a decision record, proof that it works, a way to roll it back, and a runbook when something broke.
 
-I care less about finishing quickly than about leaving a useful trail behind every step:
+## Writing
 
-* what I decided and why
-* how I proved it worked
-* how to reverse the change
-* what I learned when I broke something on purpose
+[Engineering Principles: How to Learn, How to Build](engineering-principles.md)
+The standard I hold myself to, from how I learn to what good engineering is worth to a business. It names no tools or vendors, so it stays useful when the tools change.
 
-The repository is public — architecture notes, technical decisions, build evidence, and troubleshooting records included.
+[When the Model Argues With the Technician](ai-failure-postmortem.md)
+An AI assistant got a routine Windows problem wrong four times, argued with me after I corrected it, and nearly talked me into rebuilding a machine that was fine. Why AI must stay a tool, and the engineer must stay in control.
 
-### Next — MD-102
+## Why it matters to a business
 
-**Endpoint Administrator Associate** — a dedicated build and exam preparation, in its own project.
+I studied business before infrastructure, and my AWS studies taught the same lesson: infrastructure is a business decision first. A lost laptop, a leaver who still has access, or an update that breaks 50 PCs is a cost, not only a ticket. What must the service promise (SLA)? How fast must it recover, and how much data may it lose (RTO, RPO)? What does it cost to own (TCO), and what does it return (ROI)?
 
-### After that — hybrid identity
+The full mapping from engineering practice to business value is in my [principles](engineering-principles.md#vi-why-it-pays).
 
-**Entra ID and Intune**, layered on top of the same lab: hybrid join, cloud identity, and endpoint management. On-premises stays underneath it, which is the whole reason it comes first.
+## Skills
 
----
+From work: Microsoft 365 administration and licensing · Windows 10/11 · Intune and Entra ID device enrolment · Imaging and deployment · Microsoft Defender basics · Password manager rollout · YubiKey / FIDO2 security keys · Router, Wi-Fi, guest network and printer setup · Remote support
 
-## 🧠 How I work
+From the lab: Active Directory · DNS · Group Policy · Share and NTFS permissions · PowerShell · Hyper-V · Git
 
-These are habits developed from being the person who had to make something work and then explain it afterward:
+Going deeper now: Hybrid identity and Cloud Sync · Autopilot · Compliance and Conditional Access · App and update management · BitLocker, LAPS, Defender for Endpoint
 
-* I don't call something done until I can show that it works.
-* I make one change at a time and know how to roll it back.
-* I inspect the actual state of a system before changing it.
-* When something breaks, I work through the dependencies instead of guessing.
-* I write down what I *thought* was wrong, not only what turned out to be wrong. The rejected guess is where the learning is.
-* If I can't explain what happened clearly, I probably don't understand it well enough yet.
+Later: Linux, deeper networking, automation.
 
----
+## Certifications and education
 
-## ✍️ Writing
+- MD-102: Microsoft 365 Certified: Endpoint Administrator Associate (exam planned February 2027)
+- Microsoft 365 Certified: Fundamentals
+- Google IT Support Professional Certificate
+- AWS Certified Solutions Architect, Associate, and AWS Certified Cloud Practitioner (earned 2022, expired 2025)
+- B.A. Business Administration with Informatics, FH Südwestfalen, 2022
+- B.A. Journalism, Baku State University. It still helps: a good incident note and a good news story both separate facts from assumptions.
 
-**[45 Engineering Principles — How to Learn, How to Build](engineering-principles.md)**
-The standard I hold myself to. It names no tool, no vendor and no date, so nothing in it can go out of date.
+## Languages
 
-**[When the Model Argues With the Technician](ai-failure-postmortem.md)**
-An AI assistant got a routine Windows problem wrong four times in a row, argued with me after I corrected it, and nearly talked me into an hour of unnecessary work. I asked it to write its own post-mortem, and it did.
+Russian (native) · English (fluent) · German (B1, improving) · Turkish (conversational)
 
----
+## Looking for
 
-## 📚 What I'm working with
-
-### Hands-on now
-
-`Windows Server` · `Active Directory` · `DNS` · `Group Policy` · `PowerShell` · `Hyper-V` · `Git` · `GitHub CLI`
-
-### Already in the toolkit
-
-`Windows administration` · `Microsoft 365` · `Entra ID basics` · `LAN and router setup` · `Imaging and deployment` · `YubiKey and MFA` · `Remote-support tools` · `Core networking`
-
-### Next
-
-`Microsoft Intune` · `Conditional Access` · `Endpoint compliance` · `Application deployment` · `Identity lifecycle management`
-
-### Later
-
-`Linux administration` · `Deeper networking` · `Infrastructure automation`
-
-> One foundation built properly before adding more on top.
-
----
-
-## 🎓 Certifications and education
-
-| Certification                              | Status                                          |
-| ------------------------------------------ | ----------------------------------------------- |
-| Microsoft 365 Certified: Fundamentals      | Active                                          |
-| Google IT Support Professional Certificate | Completed                                       |
-| MD-102: Endpoint Administrator Associate   | Planned — 2026 target                           |
-| SC-300: Identity and Access Administrator  | Possible next step, depending on role direction |
-
-### Education
-
-**B.A. Business Administration with Informatics**
-FH Südwestfalen, 2022
-
-**B.A. Journalism**
-Baku State University
-
-The journalism background has proven more useful in IT than I expected.
-
-Writing an incident note, documenting a decision, or explaining a problem to someone who wasn't there all require the same discipline: get the facts straight, separate them from assumptions, and communicate them without unnecessary noise.
-
----
-
-## 🌍 Languages
-
-| Language | Level            |
-| -------- | ---------------- |
-| Russian  | Native           |
-| English  | Fluent           |
-| German   | B1 and improving |
-| Turkish  | Conversational   |
-
-Most of my work has involved different languages and international teams, so switching between them is a normal part of how I operate.
-
----
-
-## 🖥️ Off the clock
-
-I have a soft spot for older business hardware and enjoy restoring and repurposing machines that still have useful life left in them.
-
-I appreciate well-built hardware, practical upgrades, and getting more value from equipment instead of replacing it unnecessarily.
-
-Fittingly, the entire lab runs on a single refurbished ThinkPad — daily driver, admin workstation, and hypervisor host at once, with the separation between roles handled through account tiering rather than extra machines.
-
----
-
-## 🎯 Where I'm heading
-
-I'm working toward a role in:
-
-* Windows infrastructure
-* endpoint administration
-* identity management
-
-Ideally, that means joining an international environment where structured troubleshooting, clear documentation, and continuous learning are part of the culture.
-
----
-
-## 📫 Find me
+An IT administrator role in endpoint, Microsoft 365 or identity management, in Germany or with an international team. A team where careful troubleshooting and clear documentation matter.
 
 [LinkedIn](https://www.linkedin.com/in/raufbabajanov/)
-
-Happy to talk about Windows infrastructure, endpoint management, lab design, or whatever I've most recently broken and fixed.
